@@ -244,3 +244,25 @@ img.Image rotateQuarter(img.Image im, int turns) =>
     turns % 4 == 0 ? im : img.copyRotate(im, angle: 90 * (turns % 4));
 
 Uint8List encodePreview(img.Image im) => Uint8List.fromList(img.encodeJpg(_limit(im, 1200), quality: 80));
+
+/// Filigrane tramé : les zones sombres du logo deviennent une trame de petits
+/// points noirs sur fond transparent (rendu « gris clair » net sur imprimante thermique).
+Uint8List dottedWatermark(Uint8List bytes) {
+  final src = img.decodeImage(bytes);
+  if (src == null) return bytes;
+  final im = _limit(src, 500).convert(numChannels: 4);
+  final out = img.Image(width: im.width, height: im.height, numChannels: 4);
+  final step = math.max(4, (math.max(im.width, im.height) / 70).round());
+  final r = math.max(1, (step * 0.13).round());
+  for (var y = step ~/ 2; y < im.height; y += step) {
+    final off = ((y ~/ step) % 2) * (step ~/ 2);
+    for (var x = off + step ~/ 2; x < im.width; x += step) {
+      final p = im.getPixel(x, y);
+      final lum = (p.r * 299 + p.g * 587 + p.b * 114) ~/ 1000;
+      if (p.a > 128 && lum < 140) {
+        img.fillCircle(out, x: x, y: y, radius: r, color: img.ColorRgba8(0, 0, 0, 255));
+      }
+    }
+  }
+  return Uint8List.fromList(img.encodePng(out));
+}

@@ -8,6 +8,7 @@ import '../core/models.dart';
 import '../core/pdf_fonts.dart';
 import '../core/templates.dart';
 import '../core/utils.dart';
+import 'label_layouts.dart';
 
 /// Données imprimées sur une étiquette.
 class LabelData {
@@ -57,6 +58,8 @@ const _mm = PdfPageFormat.mm;
 /// Contenu d'une étiquette, dessiné dans une boîte de [w] × [h] mm.
 /// Marges très faibles (1 mm) : l'étiquette est collée directement sur le colis.
 pw.Widget buildLabelWidget(LabelData d, LabelStyle s, double wMm, double hMm, TextMeasure m) {
+  final designed = buildDesignedLabel(d, s, wMm, hMm, m);
+  if (designed != null) return designed;
   const margin = 1.0 * _mm;
   final w = wMm * _mm, h = hMm * _mm;
 

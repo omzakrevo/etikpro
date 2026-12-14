@@ -139,6 +139,7 @@ class LabelStyle {
   String expiryLabel; // "À consommer jusqu'au", "Date de péremption"
   String tempLabel; // "Conservation"
   String durationLabel; // "Durée"
+  String layout; // modèle graphique : voir labelLayouts (label_layouts.dart)
   bool builtin;
 
   LabelStyle({
@@ -157,6 +158,7 @@ class LabelStyle {
     this.expiryLabel = 'Date de péremption',
     this.tempLabel = 'Conservation',
     this.durationLabel = 'Durée de conservation',
+    this.layout = 'standard',
     this.builtin = false,
   });
 
@@ -177,6 +179,7 @@ class LabelStyle {
         'expiryLabel': expiryLabel,
         'tempLabel': tempLabel,
         'durationLabel': durationLabel,
+        'layout': layout,
       };
 
   factory LabelStyle.fromJson(Map<String, dynamic> j, {bool builtin = false}) =>
@@ -196,6 +199,7 @@ class LabelStyle {
         expiryLabel: j['expiryLabel'] ?? 'Date de péremption',
         tempLabel: j['tempLabel'] ?? 'Conservation',
         durationLabel: j['durationLabel'] ?? 'Durée de conservation',
+        layout: (j['layout'] ?? 'standard').toString(),
         builtin: builtin,
       );
 }
@@ -284,6 +288,16 @@ final builtinLabelStyles = <LabelStyle>[
     showBorder: true,
     builtin: true,
   ),
+  LabelStyle(id: 'm01_classique_logo', name: 'Modèle 1 · Classique logo', layout: 'classique_logo', showQr: true, builtin: true),
+  LabelStyle(id: 'm02_centre', name: 'Modèle 2 · Centré', layout: 'centre', builtin: true),
+  LabelStyle(id: 'm03_bandeau', name: 'Modèle 3 · Bandeau noir', layout: 'bandeau', showQr: true, builtin: true),
+  LabelStyle(id: 'm04_grand_produit', name: 'Modèle 4 · Grand produit', layout: 'grand_produit', builtin: true),
+  LabelStyle(id: 'm05_colonne', name: 'Modèle 5 · Colonne logo', layout: 'colonne', builtin: true),
+  LabelStyle(id: 'm06_grille', name: 'Modèle 6 · Grille', layout: 'grille', builtin: true),
+  LabelStyle(id: 'm07_pastille', name: 'Modèle 7 · Pastille péremption', layout: 'pastille', builtin: true),
+  LabelStyle(id: 'm08_medaillon', name: 'Modèle 8 · Médaillon élégant', layout: 'medaillon', builtin: true),
+  LabelStyle(id: 'm09_filigrane', name: 'Modèle 9 · Filigrane logo', layout: 'filigrane', builtin: true),
+  LabelStyle(id: 'm10_ticket', name: 'Modèle 10 · Style ticket', layout: 'ticket', showQr: true, builtin: true),
 ];
 
 /// Résultat d'un import JSON de modèles.
