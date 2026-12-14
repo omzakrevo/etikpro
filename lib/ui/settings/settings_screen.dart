@@ -1,3 +1,4 @@
+import '../../core/updater.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/licence.dart';
@@ -121,9 +122,18 @@ class SettingsScreen extends StatelessWidget {
                 ),
               ]),
             ),
+            const SectionTitle('Application'),
+            Card(
+              child: ListTile(
+                leading: const IconBadge(Icons.system_update, color: EColors.blue, size: 38),
+                title: const Text('Rechercher une mise à jour'),
+                subtitle: const Text('Les mises à jour sont aussi proposées au démarrage'),
+                onTap: () => Updater.I.checkManually(context),
+              ),
+            ),
             const SizedBox(height: 16),
             Center(
-              child: Text('ETIKPRO 1.3 — OMZAKREVO INFORMATIQUE\nToujours une solution !',
+              child: Text('ETIKPRO ${Updater.I.currentVersion.isEmpty ? '' : Updater.I.currentVersion} — OMZAKREVO INFORMATIQUE\nToujours une solution !',
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Theme.of(context).colorScheme.outline, fontSize: 12)),
             ),

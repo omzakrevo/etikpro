@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../core/licence.dart';
+import '../core/updater.dart';
 import 'clients_screen.dart';
 import 'docs/docs_screen.dart';
 import 'labels/products_screen.dart';
@@ -23,6 +24,15 @@ class _Tab {
 
 class _HomeShellState extends State<HomeShell> {
   int _index = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      Updater.I.loadCurrent().then((_) { if (mounted) setState(() {}); }).catchError((_) {});
+      if (mounted) Updater.I.checkOnStartup(context);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
